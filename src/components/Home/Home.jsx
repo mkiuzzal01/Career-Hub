@@ -28,7 +28,31 @@ const Home = () => {
 
       <div className="my-4">
         <div>
+          <Section
+            heading={"Featured Jobs"}
+            Paragraph={
+              "Explore thousands of job opportunities with all the information you need. Its your future"
+            }
+          ></Section>
+        </div>
 
+        <div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 my-8">
+            {jobs.slice(0, dataLength).map((job) => (
+              <Jobs key={job.id} job={job}></Jobs>
+            ))}
+          </div>
+          <div
+            className={
+              dataLength === jobs.length ? "hidden" : "flex justify-center"
+            }
+          >
+            <button onClick={() => setDataLength(jobs.length)} className="btn">
+              Show All
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
