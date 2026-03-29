@@ -38,8 +38,42 @@ const Job_Details = () => {
           <p>
             <span className="font-extrabold">Job Description: </span>
             <span>{job_description}</span>
-
-  return null;
+          </p>
+          <p>
+            <span className="font-extrabold">Job Description: </span>
+            <span>{job_responsibility}</span>
+          </p>
+          <p>
+            <span className="font-extrabold">Job Description: </span>
+            <span>{educational_requirements}</span>
+          </p>
+          <p>
+            <span className="font-extrabold">Job Description: </span>
+            <span>{experiences}</span>
+          </p>
+        </div>
+        <div>
+         <div className="bg-slate-200 p-4 rounded my-2">
+         <div>
+            <h1 className="text-xl font-bold">Job Details</h1>
+            <p>Salary: {salary}</p>
+            <p>Job Title: {job_title}</p>
+          </div>
+          <div>
+            <h1 className="text-xl font-bold">Contact Information</h1>
+            <h2>{contact_information.phone}</h2>
+            <h2>{contact_information.email}</h2>
+            <h2>{contact_information.address}</h2>
+          </div>
+         </div>
+          <div>
+            <button onClick={()=>handleAppliedJob(ID)} className="btn w-full">Apply Now</button>
+            <ToastContainer />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Job_Details;
