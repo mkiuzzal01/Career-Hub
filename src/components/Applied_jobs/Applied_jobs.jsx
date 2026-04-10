@@ -28,8 +28,40 @@ const Applied_jobs = () => {
         const onsite = AppliedJob.filter(job=> job.remote_or_onsite ==='Onsite');
         setDisplayJobs(onsite);
     }
-
-  return null;
+  }
+  return (
+    <div>
+      <h1 className="text-center text-3xl">
+        Total Applied Jobs: {AppliedJob.length}
+      </h1>
+      <div>
+        <div className="dropdown">
+          <div tabIndex={0} role="button" className="btn m-1">
+            Filter By
+          </div>
+          <ul
+            tabIndex={0}
+            className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52"
+          >
+            <li onClick={()=>handleJobs('All')}>
+              <a>All</a>
+            </li>
+            <li onClick={()=>handleJobs('remote')}>
+              <a>Remote</a>
+            </li>
+            <li onClick={()=>handleJobs('onsite')}>
+              <a>Onsite</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        {displayJobs.map((job) => (
+          <Applied_job_cart key={job.id} job={job}></Applied_job_cart>
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default Applied_jobs;
