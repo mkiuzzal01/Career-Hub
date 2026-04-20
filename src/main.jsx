@@ -23,7 +23,17 @@ const router = createBrowserRouter([
       {
         path:'/Statistics',
         element:<Statistics></Statistics>
+      },
+      {
+        path:'/Applied_Jobs',
+        element:<Applied_jobs></Applied_jobs>,
+        loader:()=> fetch('jobs.json')
+      },
+      {
+        path:'/Blog',
+        element:<Blog></Blog>
+      },
+      {
+        path:'/Details/:Job_ID',
+        element:<Job_Details></Job_Details>,
 
-    ]
-  }
-]);
