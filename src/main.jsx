@@ -36,4 +36,14 @@ const router = createBrowserRouter([
       {
         path:'/Details/:Job_ID',
         element:<Job_Details></Job_Details>,
+        loader:()=> fetch('../jobs.json')
+      }
+    ]
+  }
+])
 
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <RouterProvider router={router}></RouterProvider>
+  </React.StrictMode>,
+)
